@@ -16,7 +16,24 @@
       "assets/news/lol-temporada-2027/10.jpg"
     ],
     "link": "https://www.instagram.com/tottosanso.tv/p/DgiaA5eCENu/",
-    "linkText": "Ver en Instagram"
+    "linkText": "Ver en Instagram",
+    "i18n": {
+      "it": {
+        "title": "LoL 2027: tutti ripartono da Ferro IV",
+        "body": "A gennaio arriva Ranked Rush: il rango visibile di tutti torna a Ferro IV, ma l'MMR resta com'è. Torna Kleptomancy, arriva Titanborn, se ne vanno le Faelights e cambiano gli oggetti on-hit.",
+        "linkText": "Vedi su Instagram"
+      },
+      "en": {
+        "title": "LoL 2027: everyone starts at Iron IV",
+        "body": "Ranked Rush lands in January: everyone's visible rank resets to Iron IV, but MMR stays untouched. Kleptomancy is back, Titanborn arrives, Faelights are gone and on-hit items get reworked.",
+        "linkText": "See on Instagram"
+      },
+      "fr": {
+        "title": "LoL 2027 : tout le monde repart en Fer IV",
+        "body": "Ranked Rush arrive en janvier : le rang visible de tous repasse en Fer IV, mais le MMR ne bouge pas. Kleptomancy revient, Titanborn débarque, les Faelights disparaissent et les objets on-hit changent.",
+        "linkText": "Voir sur Instagram"
+      }
+    }
   },
   {
     "date": "2026-11-26",
@@ -36,7 +53,24 @@
       "assets/news/gta6-secretos/11.jpg"
     ],
     "link": "https://www.instagram.com/p/DgNmGrzB-fK/",
-    "linkText": "Ver en Instagram"
+    "linkText": "Ver en Instagram",
+    "i18n": {
+      "it": {
+        "title": "9 segreti di GTA 6 che quasi nessuno ha trovato",
+        "body": "Un cane su una moto d'acqua che ti regala 1.218 $, un UFO alle 2 di notte, lo Skunk Ape, una radio segreta e un monumento che nessuno è riuscito a decifrare. Dove sono e come attivarli.",
+        "linkText": "Vedi su Instagram"
+      },
+      "en": {
+        "title": "9 GTA 6 secrets almost nobody found",
+        "body": "A dog on a jet ski that gives you $1,218, a UFO at 2 a.m., the Skunk Ape, a secret radio station and a monument nobody has been able to decode. Where they are and how to trigger them.",
+        "linkText": "See on Instagram"
+      },
+      "fr": {
+        "title": "9 secrets de GTA 6 que presque personne n'a trouvés",
+        "body": "Un chien en jet-ski qui t'offre 1 218 $, un OVNI à 2 h du matin, le Skunk Ape, une radio secrète et un monument que personne n'a réussi à déchiffrer. Où les trouver et comment les déclencher.",
+        "linkText": "Voir sur Instagram"
+      }
+    }
   },
   {
     "date": "2026-11-24",
@@ -57,7 +91,24 @@
       "assets/news/gta6-trucos-control/12.jpg"
     ],
     "link": "https://www.instagram.com/tottosanso.tv/p/DgI4J0ViNO7/",
-    "linkText": "Ver en Instagram"
+    "linkText": "Ver en Instagram",
+    "i18n": {
+      "it": {
+        "title": "10 trucchi del controller che GTA 6 non ti spiega",
+        "body": "L'auto guida da sola, scendi lasciando il motore acceso, spegni la radio senza aprire il menu e altro ancora. Con i tasti Xbox e PS5 in ogni slide.",
+        "linkText": "Vedi su Instagram"
+      },
+      "en": {
+        "title": "10 controller tricks GTA 6 doesn't tell you",
+        "body": "The car drives itself, you get out with the engine running, you turn off the radio without opening the menu and more. With Xbox and PS5 buttons on every slide.",
+        "linkText": "See on Instagram"
+      },
+      "fr": {
+        "title": "10 astuces manette que GTA 6 ne t'explique pas",
+        "body": "La voiture roule toute seule, tu descends moteur allumé, tu coupes la radio sans ouvrir le menu, et plus encore. Avec les touches Xbox et PS5 sur chaque slide.",
+        "linkText": "Voir sur Instagram"
+      }
+    }
   },
   {
     "date": "2026-11-24",
@@ -71,7 +122,24 @@
       "assets/news/gta6-parche-1022/05.jpg"
     ],
     "link": "https://www.instagram.com/tottosanso.tv/p/DgIKQwKCMlL/",
-    "linkText": "Ver en Instagram"
+    "linkText": "Ver en Instagram",
+    "i18n": {
+      "it": {
+        "title": "È arrivata la prima patch di GTA 6: la 1.0.2.2 e le sue 7 correzioni",
+        "body": "Già scaricabile: 1,6 GB su Xbox Series X|S e circa 600 MB su PS5. Niente contenuti nuovi, ma sistema i crash, il meteo che non cambiava, il salvataggio automatico, le chiamate della storia che non arrivavano, le stelle ricercato che non sparivano, la barra della palestra e le borse per i ricettatori. Tocca la copertina per vedere le 5 slide.",
+        "linkText": "Vedi su Instagram"
+      },
+      "en": {
+        "title": "GTA 6's first patch is out: 1.0.2.2 and its 7 fixes",
+        "body": "Available now: 1.6 GB on Xbox Series X|S and about 600 MB on PS5. No new content, but it fixes crashes, weather that never changed, autosave, story calls that never came, wanted stars that wouldn't go away, the gym bar and the bags for fences. Tap the cover to see all 5 slides.",
+        "linkText": "See on Instagram"
+      },
+      "fr": {
+        "title": "Le premier patch de GTA 6 est là : la 1.0.2.2 et ses 7 correctifs",
+        "body": "Déjà disponible : 1,6 Go sur Xbox Series X|S et environ 600 Mo sur PS5. Pas de nouveau contenu, mais il corrige les crashs, la météo qui ne changeait pas, la sauvegarde auto, les appels de l'histoire qui n'arrivaient pas, les étoiles de recherche qui ne partaient pas, la barre de la salle de sport et les sacs pour les receleurs. Touche la couverture pour voir les 5 slides.",
+        "linkText": "Voir sur Instagram"
+      }
+    }
   },
   {
     "date": "2026-11-21",
@@ -92,7 +160,24 @@
       "assets/news/gta6-cap1/12.jpg"
     ],
     "link": "https://www.instagram.com/tottosanso.tv/p/DgA-oftFbJl/",
-    "linkText": "Ver en Instagram"
+    "linkText": "Ver en Instagram",
+    "i18n": {
+      "it": {
+        "title": "Non finire il capitolo 1 di GTA 6 senza sapere questo!",
+        "body": "9 cose che, se le salti, non tornano più: dai soldi su BuckMe al revolver H&L .38 nel bagagliaio di Donnie, la meditazione con Lucia e le commissioni di Shirley. Sono in ordine dalla più importante alla meno, e la checklist completa è nell'ultima immagine. Tocca la copertina per vederle in grande.",
+        "linkText": "Vedi su Instagram"
+      },
+      "en": {
+        "title": "Don't finish GTA 6 chapter 1 without knowing this!",
+        "body": "9 things that are gone for good if you skip them: from the money on BuckMe to the H&L .38 revolver in Donnie's trunk, the meditation with Lucia and Shirley's errands. They go from most to least important, and the full checklist is on the last image. Tap the cover to see them full size.",
+        "linkText": "See on Instagram"
+      },
+      "fr": {
+        "title": "Ne termine pas le chapitre 1 de GTA 6 sans savoir ça !",
+        "body": "9 choses qui ne reviennent plus si tu les rates : de l'argent sur BuckMe au revolver H&L .38 dans le coffre de Donnie, la méditation avec Lucia et les missions de Shirley. Elles sont classées de la plus importante à la moins importante, et la checklist complète est sur la dernière image. Touche la couverture pour les voir en grand.",
+        "linkText": "Voir sur Instagram"
+      }
+    }
   },
   {
     "date": "2026-11-19",
@@ -100,7 +185,24 @@
     "body": "Lo esperamos en stream hasta las 00 y después ya no hubo forma de parar. Fueron 13 años de espera y valió la pena: se siente el motor gráfico de RDR2 pero con el mundo de GTA, y el nivel de detalle de los NPC es una cosa de locos. Cuando vi salir el sol dije bueno, ya es hora de ir a dormir. Lo seguimos jugando en los próximos streams, ¿te sumás?",
     "image": "assets/news/gta6-lanzamiento.jpg",
     "link": "https://www.twitch.tv/tottosanso228",
-    "linkText": "Ir a Twitch"
+    "linkText": "Ir a Twitch",
+    "i18n": {
+      "it": {
+        "title": "È uscito GTA 6 e abbiamo giocato fino alle 6:30",
+        "body": "L'abbiamo aspettato in live fino a mezzanotte e poi non c'è stato verso di fermarsi. 13 anni di attesa e ne è valsa la pena: si sente il motore grafico di RDR2 ma con il mondo di GTA, e il livello di dettaglio degli NPC è pazzesco. Quando ho visto sorgere il sole ho detto: ok, è ora di andare a dormire. Continuiamo nelle prossime live, ti unisci?",
+        "linkText": "Vai su Twitch"
+      },
+      "en": {
+        "title": "GTA 6 is out and we played until 6:30 a.m.",
+        "body": "We waited for it live until midnight and after that there was no stopping. 13 years of waiting and it was worth it: you can feel RDR2's engine with GTA's world, and the level of detail on the NPCs is insane. When I saw the sun come up I said, okay, time for bed. We keep playing it in the next streams, coming along?",
+        "linkText": "Go to Twitch"
+      },
+      "fr": {
+        "title": "GTA 6 est sorti et on a joué jusqu'à 6 h 30",
+        "body": "On l'a attendu en live jusqu'à minuit et après, impossible de s'arrêter. 13 ans d'attente et ça valait le coup : on sent le moteur graphique de RDR2 avec le monde de GTA, et le niveau de détail des PNJ est dingue. Quand j'ai vu le soleil se lever, je me suis dit : bon, il est temps d'aller dormir. On continue dans les prochains streams, tu viens ?",
+        "linkText": "Aller sur Twitch"
+      }
+    }
   },
   {
     "date": "2026-11-10",
@@ -108,19 +210,67 @@
     "body": "En 4K, la PS5 Pro con PSSR 2.0 reescala un frame en 2 ms. La Series X tarda 3,86 ms con FSR 4 (2,75 con Lite) y la PS5 base 4,4 ms, porque sin INT8 solo puede usar FSR 4 Lite en FP16. La Series S apunta a 1440p y 1080p. Xbox: datos oficiales de Microsoft. PS5: comparativas de GamerBits y GameGPU.",
     "image": "assets/news/fsr4-consolas.png",
     "link": "https://developer.microsoft.com/en-us/games/articles/2026/11/amd-fsr-upscaling-4-is-now-available-for-xbox/",
-    "linkText": "Fuente oficial de Microsoft"
+    "linkText": "Fuente oficial de Microsoft",
+    "i18n": {
+      "it": {
+        "title": "FSR 4 su console: la PS5 Pro scala in 4K quasi il doppio più veloce della Series X",
+        "body": "In 4K, la PS5 Pro con PSSR 2.0 riscala un frame in 2 ms. La Series X impiega 3,86 ms con FSR 4 (2,75 con Lite) e la PS5 base 4,4 ms, perché senza INT8 può usare solo FSR 4 Lite in FP16. La Series S punta a 1440p e 1080p. Xbox: dati ufficiali Microsoft. PS5: confronti di GamerBits e GameGPU.",
+        "linkText": "Fonte ufficiale Microsoft"
+      },
+      "en": {
+        "title": "FSR 4 on consoles: PS5 Pro upscales to 4K almost twice as fast as Series X",
+        "body": "At 4K, the PS5 Pro with PSSR 2.0 upscales a frame in 2 ms. The Series X takes 3.86 ms with FSR 4 (2.75 with Lite) and the base PS5 4.4 ms, because without INT8 it can only run FSR 4 Lite in FP16. The Series S targets 1440p and 1080p. Xbox: official Microsoft data. PS5: comparisons by GamerBits and GameGPU.",
+        "linkText": "Official Microsoft source"
+      },
+      "fr": {
+        "title": "FSR 4 sur consoles : la PS5 Pro upscale en 4K presque deux fois plus vite que la Series X",
+        "body": "En 4K, la PS5 Pro avec PSSR 2.0 upscale une image en 2 ms. La Series X met 3,86 ms avec FSR 4 (2,75 avec Lite) et la PS5 standard 4,4 ms, car sans INT8 elle ne peut utiliser que FSR 4 Lite en FP16. La Series S vise le 1440p et le 1080p. Xbox : données officielles de Microsoft. PS5 : comparatifs de GamerBits et GameGPU.",
+        "linkText": "Source officielle Microsoft"
+      }
+    }
   },
   {
     "date": "2026-11-08",
     "title": "¡Arranca la web oficial!",
     "body": "Ahora tenés todo en un solo lugar: links a mis streams, redes, Discord y todas las novedades del canal.",
-    "image": "assets/banner.jpg"
+    "image": "assets/banner.jpg",
+    "i18n": {
+      "it": {
+        "title": "È online il sito ufficiale!",
+        "body": "Ora hai tutto in un unico posto: link alle mie live, ai social, al Discord e tutte le novità del canale."
+      },
+      "en": {
+        "title": "The official website is live!",
+        "body": "Now everything is in one place: links to my streams, socials, Discord and all the channel news."
+      },
+      "fr": {
+        "title": "Le site officiel est en ligne !",
+        "body": "Maintenant tout est au même endroit : les liens vers mes streams, mes réseaux, le Discord et toutes les nouveautés de la chaîne."
+      }
+    }
   },
   {
     "date": "2026-11-05",
     "title": "Multistream: Twitch, Kick y Starvios",
     "body": "Cada stream sale en simultáneo en las tres plataformas. Elegí la que más te guste, el chat es el mismo espíritu.",
     "link": "https://www.twitch.tv/tottosanso228",
-    "linkText": "Ir a Twitch"
+    "linkText": "Ir a Twitch",
+    "i18n": {
+      "it": {
+        "title": "Multistream: Twitch, Kick e Starvios",
+        "body": "Ogni live va in onda in contemporanea sulle tre piattaforme. Scegli quella che preferisci: lo spirito della chat è lo stesso.",
+        "linkText": "Vai su Twitch"
+      },
+      "en": {
+        "title": "Multistream: Twitch, Kick and Starvios",
+        "body": "Every stream goes out on all three platforms at the same time. Pick the one you like best, the chat has the same vibe everywhere.",
+        "linkText": "Go to Twitch"
+      },
+      "fr": {
+        "title": "Multistream : Twitch, Kick et Starvios",
+        "body": "Chaque stream est diffusé en même temps sur les trois plateformes. Choisis celle que tu préfères, l'ambiance du chat est la même partout.",
+        "linkText": "Aller sur Twitch"
+      }
+    }
   }
 ]
