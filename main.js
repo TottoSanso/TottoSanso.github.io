@@ -44,9 +44,19 @@ const GALLERY = [
   { src: "assets/banner.jpg", alt: "Banner del canal TottoSanso228" },
 ];
 const GALLERY_AUTOPLAY_MS = 4000;
+
+// Contadores de la franja bajo el hero. value = número (se anima); text = texto fijo.
+const STATS = [
+  { value: 3, label: "plataformas en simultáneo" },
+  { value: 20, prefix: "+", label: "años jugando" },
+  { value: 4, label: "juegos en rotación" },
+  { text: "EUW · ADC main", label: "ranked en LoL" },
+];
 // ==========================================
 
+document.documentElement.classList.add("js"); // el CSS de reveal solo oculta si hay JS
 const $ = (sel) => document.querySelector(sel);
+const REDUCE = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const icon = (id, cls = "") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 
@@ -62,10 +72,20 @@ function renderLinks() {
     </a>`).join("");
 }
 
+let isLive = false;
 function setLive(live) {
+  isLive = live;
   const s = $("#status");
   s.classList.toggle("is-live", live);
   $("#status-text").textContent = live ? "En vivo ahora" : "Offline · seguime para enterarte";
+  // pastilla del nav
+  $("#nav-live").classList.toggle("is-live", live);
+  $("#nav-live-text").textContent = live ? "EN VIVO" : "Offline";
+  // tarjeta del player
+  const badge = $("#player-badge");
+  if (badge) badge.hidden = !live;
+  const lbl = $("#player-label");
+  if (lbl) lbl.textContent = live ? "Ver el stream acá" : "Mirá el último stream";
 }
 
 // Pregunta a decapi.me (gratis, sin claves) si el canal de Twitch está en vivo.
@@ -81,6 +101,7 @@ async function checkLive() {
 
 function renderStatus() {
   $("#status").href = CONFIG.liveUrl;
+  $("#nav-live").href = CONFIG.liveUrl;
   setLive(CONFIG.live);
   checkLive();
   setInterval(() => { if (!document.hidden) checkLive(); }, 120_000);
@@ -116,6 +137,17 @@ const fmtDate = (iso) => {
   return isNaN(d) ? iso : d.toLocaleDateString("es-AR", { day: "numeric", month: "long", year: "numeric" });
 };
 
+const NEWS_TAGS = ["GTA 6", "LoL", "ARC Raiders", "Canal"];
+const NEWS_PREVIEW = 3;
+const inferTag = (n) => {
+  if (n.tag) return n.tag;
+  const t = n.title || "";
+  if (/GTA/i.test(t)) return "GTA 6";
+  if (/LoL|League/i.test(t)) return "LoL";
+  if (/ARC/.test(t)) return "ARC Raiders";
+  return "Canal";
+};
+
 async function renderNews() {
   const box = $("#news-list");
   try {
@@ -123,9 +155,23 @@ async function renderNews() {
     if (!res.ok) throw new Error(res.status);
     const items = (await res.json()).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
     if (!items.length) { box.innerHTML = `<p class="muted">Todavía no hay novedades.</p>`; return; }
+    items.forEach((n) => { n.tag = inferTag(n); });
     // "images": [...] = carrusel (se ve la portada + miniaturas); "image" = una sola foto
     const photos = (n) => (n.images?.length ? n.images : n.image ? [n.image] : []);
-    box.innerHTML = items.map((n, i) => {
+
+    const tags = [...NEWS_TAGS.filter((t) => items.some((n) => n.tag === t)), ...[...new Set(items.map((n) => n.tag))].filter((t) => !NEWS_TAGS.includes(t))];
+    const filters = document.createElement("div");
+    filters.className = "chips";
+    filters.setAttribute("role", "group");
+    filters.setAttribute("aria-label", "Filtrar novedades");
+    filters.hidden = tags.length < 2;
+    const more = document.createElement("div");
+    more.className = "news-more";
+    box.before(filters);
+    box.after(more);
+
+    const state = { tag: "Todas", expanded: false };
+    const card = (n, i) => {
       const imgs = photos(n);
       const multi = imgs.length > 1;
       return `
@@ -139,13 +185,43 @@ async function renderNews() {
           <button type="button" data-news="${i}" data-idx="${k}" aria-label="Ver imagen ${k + 1} de ${imgs.length}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join("")}
         </div>` : ""}
         <div class="news-card__body">
-          <time datetime="${esc(n.date)}">${esc(fmtDate(n.date))}</time>
+          <div class="news-card__meta"><span class="tag">${esc(n.tag)}</span><time datetime="${esc(n.date)}">${esc(fmtDate(n.date))}</time></div>
           <h3>${esc(n.title)}</h3>
           <p>${esc(n.body)}</p>
           ${n.link ? `<a class="news-card__link" data-umami-event="clic-novedad" data-umami-event-titulo="${esc(n.title)}" href="${esc(n.link)}" target="_blank" rel="noopener">${esc(n.linkText || "Ver más")} →</a>` : ""}
         </div>
       </article>`;
-    }).join("");
+    };
+
+    const draw = () => {
+      // i = índice global en items: el visor siempre abre la novedad correcta aunque haya filtro
+      const filtered = items.map((n, i) => ({ n, i })).filter(({ n }) => state.tag === "Todas" || n.tag === state.tag);
+      const shown = state.expanded ? filtered : filtered.slice(0, NEWS_PREVIEW);
+      box.innerHTML = shown.map(({ n, i }) => card(n, i)).join("") || `<p class="muted">No hay novedades en esta categoría.</p>`;
+      const rest = filtered.length - shown.length;
+      more.innerHTML = rest > 0
+        ? `<button class="btn btn--ghost" type="button" id="news-expand" aria-expanded="false">Ver todas las novedades (${filtered.length})</button>`
+        : state.expanded && filtered.length > NEWS_PREVIEW
+          ? `<button class="btn btn--ghost" type="button" id="news-expand" aria-expanded="true">Ver menos</button>` : "";
+      filters.innerHTML = ["Todas", ...tags].map((t) =>
+        `<button class="chip" type="button" data-tag="${esc(t)}" aria-pressed="${t === state.tag}">${esc(t)}</button>`).join("");
+      observeReveal();
+    };
+
+    filters.addEventListener("click", (e) => {
+      const c = e.target.closest("[data-tag]");
+      if (!c) return;
+      state.tag = c.dataset.tag;
+      state.expanded = false;
+      draw();
+      filters.querySelector(`[data-tag="${CSS.escape(state.tag)}"]`)?.focus();
+    });
+    more.addEventListener("click", (e) => {
+      if (!e.target.closest("#news-expand")) return;
+      state.expanded = !state.expanded;
+      draw();
+      $("#news-expand")?.focus();
+    });
     box.addEventListener("click", (e) => {
       const b = e.target.closest("[data-news]");
       if (!b) return;
@@ -153,7 +229,7 @@ async function renderNews() {
       openLightbox(photos(n), +b.dataset.idx, n.title);
       window.umami?.track("ver-imagen-novedad", { titulo: n.title });
     });
-    observeReveal();
+    draw();
   } catch (e) {
     box.innerHTML = `<p class="muted">No se pudieron cargar las novedades. Pasate por el Discord.</p>`;
   }
@@ -204,7 +280,7 @@ function initLightbox() {
 let io;
 function observeReveal() {
   const els = document.querySelectorAll(".reveal:not(.is-visible)");
-  if (!("IntersectionObserver" in window)) { els.forEach((el) => el.classList.add("is-visible")); return; }
+  if (REDUCE || !("IntersectionObserver" in window)) { els.forEach((el) => el.classList.add("is-visible")); return; }
   io ??= new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } });
   }, { threshold: 0.1 });
@@ -286,7 +362,111 @@ function initCarousel() {
   start();
 }
 
+// ---------- Franja de números ----------
+function renderStats() {
+  const box = $("#stats");
+  box.innerHTML = STATS.map((st, i) => `
+    <div class="stat reveal" role="listitem">
+      <span class="stat__value${st.value == null ? " stat__value--text" : ""}"${st.value != null ? ` data-count="${i}"` : ""}>${st.value != null ? esc((st.prefix || "") + (REDUCE ? st.value : 0) + (st.suffix || "")) : esc(st.text)}</span>
+      <span class="stat__label">${esc(st.label)}</span>
+    </div>`).join("");
+  const run = (el) => {
+    const st = STATS[+el.dataset.count];
+    const fmt = (v) => (st.prefix || "") + Math.round(v) + (st.suffix || "");
+    if (REDUCE) { el.textContent = fmt(st.value); return; }
+    const t0 = performance.now(), dur = 1100;
+    const step = (t) => {
+      const k = Math.min((t - t0) / dur, 1);
+      el.textContent = fmt(st.value * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const counters = box.querySelectorAll("[data-count]");
+  if (REDUCE || !("IntersectionObserver" in window)) {
+    counters.forEach((el) => { el.textContent = (STATS[+el.dataset.count].prefix || "") + STATS[+el.dataset.count].value + (STATS[+el.dataset.count].suffix || ""); });
+    return;
+  }
+  const cio = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { run(e.target); cio.unobserve(e.target); } });
+  }, { threshold: 0.6 });
+  counters.forEach((el) => cio.observe(el));
+}
+
+// ---------- Nav sticky ----------
+function initNav() {
+  const nav = $("#nav");
+  const toggle = $("#nav-toggle");
+  const menu = $("#nav-menu");
+  const setOpen = (open) => {
+    nav.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+  };
+  toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+  menu.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") { setOpen(false); toggle.focus(); }
+  });
+  document.addEventListener("click", (e) => { if (!nav.contains(e.target)) setOpen(false); });
+
+  const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 20);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // sección activa
+  if (!("IntersectionObserver" in window)) return;
+  const links = [...menu.querySelectorAll("a[data-sec]")];
+  const setActive = (id) => links.forEach((a) => {
+    const on = a.dataset.sec === id;
+    a.classList.toggle("is-active", on);
+    if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+  });
+  const sio = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) setActive(e.target.id); });
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  links.forEach((a) => { const t = document.getElementById(a.dataset.sec); if (t) sio.observe(t); });
+}
+
+// ---------- Player de Twitch (carga recién al hacer clic) ----------
+function initPlayer() {
+  const player = $("#player");
+  $("#player-btn").addEventListener("click", () => {
+    const parents = ["tottosanso.github.io", "localhost", "127.0.0.1"].map((h) => `parent=${h}`).join("&");
+    const f = document.createElement("iframe");
+    f.src = `https://player.twitch.tv/?channel=${encodeURIComponent(CONFIG.twitchUser)}&${parents}&muted=false`;
+    f.title = "Stream de TottoSanso228 en Twitch";
+    f.allow = "autoplay; fullscreen";
+    f.allowFullscreen = true;
+    f.className = "player__frame";
+    player.classList.add("is-playing");
+    player.replaceChildren(f);
+  });
+  const names = ["Twitch", "Kick", "Starvios"];
+  $("#stream-btns").innerHTML = LINKS.filter((l) => names.includes(l.name)).map((l) => `
+    <a class="btn btn--ghost stream__btn" href="${esc(l.url)}" data-umami-event="clic-red" data-umami-event-red="${esc(l.name)}" target="_blank" rel="noopener">
+      ${icon(l.icon)}<span>${esc(l.name)}</span><span class="muted">${esc(l.handle)}</span>
+    </a>`).join("");
+}
+
+// ---------- Footer y volver arriba ----------
+function initFooter() {
+  $("#footer-social").innerHTML = LINKS.map((l) => `
+    <a class="social" href="${esc(l.url)}" aria-label="${esc(l.name)}" title="${esc(l.name)}" data-umami-event="clic-red-footer" data-umami-event-red="${esc(l.name)}" target="_blank" rel="noopener">${icon(l.icon)}</a>`).join("");
+  const toTop = () => window.scrollTo({ top: 0, behavior: REDUCE ? "auto" : "smooth" });
+  $("#footer-top").addEventListener("click", toTop);
+  const fab = $("#to-top");
+  fab.addEventListener("click", () => { toTop(); $("#top").setAttribute("tabindex", "-1"); $("#top").focus({ preventScroll: true }); });
+  const onScroll = () => { fab.hidden = window.scrollY < 700; };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+}
+
 renderLinks();
+renderStats();
+initNav();
+initPlayer();
+initFooter();
 renderSpecs();
 initLightbox();
 initCarousel();

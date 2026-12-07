@@ -6,6 +6,7 @@
   <title>TottoSanso228 · Streams y comunidad</title>
   <meta name="description" content="TottoSanso228: streams en español de GTA 6, LoL, ARC Raiders y Warzone. Links a Twitch, Kick, Discord y todas mis redes. Play · Improve · Enjoy.">
   <meta name="theme-color" content="#07090A">
+  <link rel="canonical" href="https://tottosanso.github.io/">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tottosanso.github.io/">
@@ -18,12 +19,55 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Totto Sanso",
+    "alternateName": "TottoSanso228",
+    "url": "https://tottosanso.github.io/",
+    "image": "https://tottosanso.github.io/assets/og.jpg",
+    "jobTitle": "Streamer",
+    "sameAs": [
+      "https://discord.gg/g5gWxjDKUr",
+      "https://www.twitch.tv/tottosanso228",
+      "https://kick.com/tottosanso",
+      "https://starvios.com/tottosanso",
+      "https://www.tiktok.com/@tottosanso",
+      "https://www.threads.net/@tottosanso",
+      "https://x.com/TottoSanso228",
+      "https://www.instagram.com/tottosanso.tv/",
+      "https://www.youtube.com/@tottosanso"
+    ]
+  }
+  </script>
   <!-- Umami: visitas sin cookies (panel en cloud.umami.is) -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="a67df92c-7508-41d3-9209-69644b2bcb63"></script>
 </head>
 <body>
-  <header class="hero">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <nav class="nav" id="nav" aria-label="Principal">
+    <div class="nav__inner container">
+      <a class="nav__brand" href="#top"><img src="assets/favicon.png" alt="" width="28" height="28"><span>TottoSanso</span></a>
+      <button class="nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú">
+        <span class="nav__bars" aria-hidden="true"></span>
+      </button>
+      <ul class="nav__menu" id="nav-menu">
+        <li><a href="#top" data-sec="top">Inicio</a></li>
+        <li><a href="#stream" data-sec="stream">Stream</a></li>
+        <li><a href="#bio" data-sec="bio">Sobre mí</a></li>
+        <li><a href="#setup" data-sec="setup">Setup</a></li>
+        <li><a href="#news" data-sec="news">News</a></li>
+        <li><a href="#galeria" data-sec="galeria">Galería</a></li>
+      </ul>
+      <a class="nav__live" id="nav-live" data-umami-event="clic-estado-nav" href="#" target="_blank" rel="noopener">
+        <span class="status__dot"></span><span id="nav-live-text">Offline</span>
+      </a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
     <div class="hero__bg" aria-hidden="true"></div>
     <div class="hero__inner container">
       <div class="avatar">
@@ -49,10 +93,30 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
+    <div class="stats container" id="stats" role="list" aria-label="Datos del canal"></div>
+
     <section class="section container" id="links" aria-labelledby="links-title">
       <h2 class="section__title" id="links-title">Dónde encontrarme</h2>
       <div class="links" id="links-grid"></div>
+    </section>
+
+    <section class="section container" id="stream" aria-labelledby="stream-title">
+      <h2 class="section__title" id="stream-title">Stream</h2>
+      <div class="stream">
+        <div class="player reveal" id="player">
+          <button class="player__facade" id="player-btn" type="button" data-umami-event="clic-play-stream">
+            <span class="player__badge" id="player-badge" hidden><span class="status__dot"></span>EN VIVO</span>
+            <span class="player__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span>
+            <span class="player__label" id="player-label">Ver el stream acá</span>
+          </button>
+        </div>
+        <div class="stream__side reveal">
+          <h3>Elegí dónde mirarlo</h3>
+          <p class="muted">Transmito en simultáneo: el chat está en las tres, sumate a la que prefieras.</p>
+          <div class="stream__btns" id="stream-btns"></div>
+        </div>
+      </div>
     </section>
 
     <section class="section container" id="bio" aria-labelledby="bio-title">
@@ -110,14 +174,26 @@
   </dialog>
 
   <footer class="footer container">
-    <img src="assets/favicon.png" alt="" width="40" height="40">
+    <div class="footer__brand">
+      <img src="assets/favicon.png" alt="" width="40" height="40">
+      <strong>TottoSanso228</strong>
+    </div>
+    <div class="footer__social" id="footer-social"></div>
+    <nav class="footer__nav" aria-label="Enlaces del pie">
+      <a href="#stream">Stream</a><a href="#bio">Sobre mí</a><a href="#setup">Setup</a><a href="#news">News</a><a href="#galeria">Galería</a>
+    </nav>
     <p>¿Te copaste? Sumate al Discord y enterate primero de cada stream.</p>
     <a class="btn btn--ghost" id="discord-footer" data-umami-event="clic-discord-abajo" href="#" target="_blank" rel="noopener">Entrar al Discord</a>
+    <button class="footer__top" type="button" id="footer-top" data-umami-event="clic-volver-arriba">↑ Volver arriba</button>
     <small class="copyright">
       © <span id="year"></span> TottoSanso228 · Todos los derechos reservados.<br>
       El logo, las imágenes y el contenido de esta página son propiedad de TottoSanso228 y no pueden reproducirse sin autorización.
     </small>
   </footer>
+
+  <button class="to-top" id="to-top" type="button" aria-label="Volver arriba" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+  </button>
 
   <!-- Iconos -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -133,6 +209,6 @@
     <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/></symbol>
   </svg>
 
-  <script src="main.js?v=6"></script>
+  <script src="main.js?v=7"></script>
 </body>
 </html>
