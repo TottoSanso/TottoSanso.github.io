@@ -304,7 +304,8 @@ a { color: inherit; }
   background: rgba(15,20,18,0.8); border: 1px solid var(--border); transition: border-color .18s, color .18s;
 }
 .lang__btn:hover, .lang__btn[aria-expanded="true"] { border-color: var(--border-strong); color: var(--text); }
-.lang__btn svg { width: 16px; height: 16px; }
+.flag { width: 21px; height: 14px; flex: none; border-radius: 3px; box-shadow: 0 0 0 1px rgba(255,255,255,0.18); }
+.lang__btn .flag { width: 20px; height: 13px; }
 .lang__menu {
   position: absolute; top: calc(100% + 8px); right: 0; z-index: 60; min-width: 150px; margin: 0; padding: 6px; list-style: none;
   background: rgba(7, 9, 10, 0.96); border: 1px solid var(--border-strong); border-radius: 12px;
@@ -312,7 +313,7 @@ a { color: inherit; }
 }
 .lang__menu[hidden] { display: none; }
 .lang__menu button {
-  display: block; width: 100%; padding: 9px 12px; border: 0; border-radius: 8px; cursor: pointer; text-align: left;
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 12px; border: 0; border-radius: 8px; cursor: pointer; text-align: left;
   font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--muted); background: transparent;
 }
 .lang__menu button:hover, .lang__menu button:focus-visible { color: var(--text); background: rgba(57,255,20,0.07); }
@@ -420,8 +421,9 @@ a { color: inherit; }
 .footer__nav a { color: var(--muted); text-decoration: none; font-size: 0.9rem; padding: 4px 0; }
 .footer__nav a:hover { color: var(--green); }
 .footer__lang { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.85rem; color: var(--muted); }
-.footer__lang button { padding: 4px 6px; border: 0; background: none; cursor: pointer; font: inherit; font-weight: 600; color: var(--muted); }
+.footer__lang button { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px; border: 0; background: none; cursor: pointer; font: inherit; font-weight: 600; color: var(--muted); }
 .footer__lang button:hover { color: var(--green); }
+.footer__lang .flag { width: 18px; height: 12px; }
 .footer__lang button[aria-current="true"] { color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
 .footer__top { background: none; border: 0; color: var(--muted); font: inherit; font-size: 0.85rem; cursor: pointer; padding: 6px 10px; }
 .footer__top:hover { color: var(--green); }

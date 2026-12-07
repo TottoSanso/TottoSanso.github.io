@@ -600,6 +600,7 @@ function setLang(lang, { persist = true, track = false } = {}) {
   if ($("#lightbox").open) showLightbox();
   // selectores
   $("#lang-code").textContent = lang.toUpperCase();
+  $("#lang-flag use")?.setAttribute("href", `#f-${lang}`);
   document.querySelectorAll("#lang-menu [data-lang], #footer-lang [data-lang]").forEach((b) => {
     if (b.dataset.lang === lang) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
   });

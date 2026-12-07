@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Russo+One&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -67,14 +67,14 @@
       </a>
       <div class="lang" id="lang">
         <button class="lang__btn" id="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" aria-label="Cambiar idioma" data-i18n-attr="aria-label:lang_button_aria">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/></g></svg>
+          <svg class="flag" id="lang-flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#f-es"/></svg>
           <span id="lang-code">ES</span>
         </button>
         <ul class="lang__menu" id="lang-menu" role="menu" aria-label="Idioma" data-i18n-attr="aria-label:lang_menu_aria" hidden>
-          <li role="none"><button type="button" role="menuitem" data-lang="es" lang="es">Español</button></li>
-          <li role="none"><button type="button" role="menuitem" data-lang="it" lang="it">Italiano</button></li>
-          <li role="none"><button type="button" role="menuitem" data-lang="en" lang="en">English</button></li>
-          <li role="none"><button type="button" role="menuitem" data-lang="fr" lang="fr">Français</button></li>
+          <li role="none"><button type="button" role="menuitem" data-lang="es" lang="es"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#f-es"/></svg>Español</button></li>
+          <li role="none"><button type="button" role="menuitem" data-lang="it" lang="it"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#f-it"/></svg>Italiano</button></li>
+          <li role="none"><button type="button" role="menuitem" data-lang="en" lang="en"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#f-en"/></svg>English</button></li>
+          <li role="none"><button type="button" role="menuitem" data-lang="fr" lang="fr"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#f-fr"/></svg>Français</button></li>
         </ul>
       </div>
     </div>
@@ -199,7 +199,7 @@
     <a class="btn btn--ghost" id="discord-footer" data-umami-event="clic-discord-abajo" href="#" target="_blank" rel="noopener" data-i18n="footer_discord_btn">Entrar al Discord</a>
     <button class="footer__top" type="button" id="footer-top" data-umami-event="clic-volver-arriba" data-i18n="footer_top">↑ Volver arriba</button>
     <div class="footer__lang" id="footer-lang" role="group" aria-label="Idioma" data-i18n-attr="aria-label:footer_lang_aria">
-      <button type="button" data-lang="es" lang="es" title="Español">ES</button><span aria-hidden="true">·</span><button type="button" data-lang="it" lang="it" title="Italiano">IT</button><span aria-hidden="true">·</span><button type="button" data-lang="en" lang="en" title="English">EN</button><span aria-hidden="true">·</span><button type="button" data-lang="fr" lang="fr" title="Français">FR</button>
+      <button type="button" data-lang="es" lang="es" title="Español"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#f-es"/></svg>ES</button><span aria-hidden="true">·</span><button type="button" data-lang="it" lang="it" title="Italiano"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#f-it"/></svg>IT</button><span aria-hidden="true">·</span><button type="button" data-lang="en" lang="en" title="English"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#f-en"/></svg>EN</button><span aria-hidden="true">·</span><button type="button" data-lang="fr" lang="fr" title="Français"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><use href="#f-fr"/></svg>FR</button>
     </div>
     <small class="copyright" data-i18n-html="copyright_html">
       © <span id="year"></span> TottoSanso228 · Todos los derechos reservados.<br>
@@ -213,6 +213,10 @@
 
   <!-- Iconos -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="f-es" viewBox="0 0 30 20"><rect width="30" height="20" fill="#74ACDF"/><rect y="6.67" width="30" height="6.66" fill="#fff"/><circle cx="15" cy="10" r="2.3" fill="#F6B40E" stroke="#85340A" stroke-width=".4"/></symbol>
+    <symbol id="f-it" viewBox="0 0 30 20"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#CE2B37"/></symbol>
+    <symbol id="f-fr" viewBox="0 0 30 20"><rect width="10" height="20" fill="#002654"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ED2939"/></symbol>
+    <symbol id="f-en" viewBox="0 0 30 20"><clipPath id="f-en-c"><rect width="30" height="20"/></clipPath><g clip-path="url(#f-en-c)"><rect width="30" height="20" fill="#012169"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#C8102E" stroke-width="1.6"/><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="6"/><path d="M15 0V20M0 10H30" stroke="#C8102E" stroke-width="3.4"/></g></symbol>
     <symbol id="i-twitch" viewBox="0 0 24 24"><path fill="currentColor" d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></symbol>
     <symbol id="i-kick" viewBox="0 0 24 24"><path fill="currentColor" d="M3 2h6v6h2V6h2V4h2V2h6v7h-2v2h-2v2h2v2h2v7h-6v-2h-2v-2h-2v-2H9v6H3z"/></symbol>
     <symbol id="i-starvios" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6l-6.4 3.5L7 14l-5.3-5 7.2-.9z"/></symbol>
@@ -226,6 +230,6 @@
   </svg>
 
   <script src="i18n.js?v=1"></script>
-  <script src="main.js?v=8"></script>
+  <script src="main.js?v=9"></script>
 </body>
 </html>
